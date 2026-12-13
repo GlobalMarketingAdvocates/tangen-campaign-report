@@ -48,6 +48,7 @@
   .subnav a{color:var(--muted);font-size:13.5px;font-weight:600;padding:12px 12px;border-bottom:3px solid transparent;display:inline-flex;align-items:center;min-height:44px}
   .subnav a:hover{color:var(--tangen);border-bottom-color:var(--tangen)}
   .subnav a.active{color:var(--tangen);border-bottom-color:var(--tangen)}
+  .subnav-toggle{display:none}
   .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 40px;position:relative;z-index:1}
   /* Ambient background — decorative only, always behind content */
   .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -163,6 +164,16 @@
   .small{font-size:12.5px;color:var(--muted)}
   .nowrap{white-space:nowrap}
   @media (max-width:900px){
+    /* Mobile always uses the dark theme, matching the desktop dark view */
+    :root{
+      --ink:#e4e6eb; --muted:#b0b3b8; --muted2:#8a8d91; --bg:#18191a; --card:#242526; --line:#3e4042; --line2:#3a3b3c;
+      --blue-soft:#1c2f4a; --green:#4cd07d; --green-bg:#14351f; --amber-bg:#3a2f0a; --header:#242526; --nav:#242526; --shadow:0 1px 2px rgba(0,0,0,.4);
+      color-scheme:dark;
+    }
+    thead th{background:#2f3031}
+    tbody tr.total td{background:#2f3031}
+    .badge-blue{color:#8ab8ff}
+    .obj{color:#8ab8ff}
     .tldr-grid{grid-template-columns:repeat(2,1fr)}
     .tldr-item:nth-child(4n){border-right:1px solid var(--line2)}
     .tldr-item:nth-child(2n){border-right:none}
@@ -172,9 +183,21 @@
     .hero h1{font-size:26px}
     .hero{padding:22px 18px}
     .topbar-meta{display:none}
-    .subnav{position:static}
-    section{scroll-margin-top:150px}
-    .tldr{scroll-margin-top:150px}
+    /* Prepared-for block aligns left on mobile, like the title block above it */
+    .topbar .prepared-for{margin-left:0 !important}
+    .topbar{position:static}
+    /* Section picker: one sticky tab that drops down the section list */
+    .subnav{position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+    .subnav-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--nav);border:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:13px 16px;cursor:pointer;min-height:50px;text-align:left}
+    .subnav-toggle .chev{flex:none;transition:transform .18s ease;color:var(--muted)}
+    .subnav.open .subnav-toggle .chev{transform:rotate(180deg)}
+    .subnav-inner{display:none}
+    .subnav.open .subnav-inner{display:flex;flex-direction:column;flex-wrap:nowrap;padding:0;max-height:70vh;overflow-y:auto;border-top:1px solid var(--line2)}
+    .subnav.open .subnav-inner a{display:flex;width:100%;padding:13px 16px;font-size:14.5px;border-bottom:1px solid var(--line2)}
+    .subnav.open .subnav-inner a:last-child{border-bottom:none}
+    .subnav.open .subnav-inner a.active{border-bottom-color:var(--line2);background:var(--blue-soft)}
+    section{scroll-margin-top:66px}
+    .tldr{scroll-margin-top:66px}
   }
   @media (max-width:720px){
     .table-wrap{border:none;box-shadow:none;background:transparent}
@@ -223,7 +246,11 @@
 </header>
 
 <nav class="subnav" aria-label="Report sections">
-  <div class="subnav-inner">
+  <button class="subnav-toggle" id="subnavToggle" type="button" aria-expanded="false" aria-controls="subnavMenu">
+    <span id="subnavCurrent">Summary</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="subnav-inner" id="subnavMenu">
     <a href="#summary" class="active">Summary</a>
     <a href="#objectives">Objectives</a>
     <a href="#performance">Performance</a>
@@ -670,18 +697,38 @@
 </div>
 
 <script>
-  // Highlight the current section in the sub-navigation while scrolling.
+  // Highlight the current section in the sub-navigation while scrolling,
+  // and drive the mobile section picker (one sticky tab + dropdown list).
   (function(){
     var links = Array.prototype.slice.call(document.querySelectorAll('.subnav a'));
     var map = {};
     links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var nav = document.querySelector('.subnav');
+    var toggle = document.getElementById('subnavToggle');
+    var current = document.getElementById('subnavCurrent');
+    function closeMenu(){
+      if(nav) nav.classList.remove('open');
+      if(toggle) toggle.setAttribute('aria-expanded','false');
+    }
+    if(toggle && nav){
+      toggle.addEventListener('click', function(){
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.forEach(function(a){ a.addEventListener('click', closeMenu); });
+      document.addEventListener('click', function(e){
+        if(nav.classList.contains('open') && !nav.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+    }
     var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)) || document.querySelector(a.getAttribute('href')); }).filter(Boolean);
     if(!('IntersectionObserver' in window) || !targets.length) return;
     var obs = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if(e.isIntersecting){
           links.forEach(function(a){ a.classList.remove('active'); });
-          var link = map[e.target.id]; if(link) link.classList.add('active');
+          var link = map[e.target.id];
+          if(link){ link.classList.add('active'); if(current) current.textContent = link.textContent; }
         }
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
