@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Naughty or Nice 2 — Campaign Report | Crawl Spokane × Tangen Hospitality</title>
+<style>
+  :root{
+    --blue:#1877F2; --blue-dark:#0f5dc2; --blue-soft:#e7f0fe; --ink:#1c1e21; --muted:#606770; --muted2:#8a8d91;
+    --bg:#f0f2f5; --card:#ffffff; --line:#dddfe2; --line2:#e4e6eb; --green:#0a7a42; --green-bg:#e6f4ea;
+    --amber:#7a5a00; --amber-bg:#fef7e0; --red:#c81e1e; --purple:#7b2d8b; --teal:#087f7a; --tangen:#BF1F2E; --tangen-dark:#8F1420; --pink:#E75480;
+    --header:#ffffff; --nav:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
+    --radius:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e4e6eb; --muted:#b0b3b8; --muted2:#8a8d91; --bg:#18191a; --card:#242526; --line:#3e4042; --line2:#3a3b3c;
+      --blue-soft:#1c2f4a; --green:#4cd07d; --green-bg:#14351f; --amber-bg:#3a2f0a; --header:#242526; --nav:#242526; --shadow:0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  a{color:var(--blue);text-decoration:none}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .topbar{background:var(--header);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand-dot{width:36px;height:36px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+  .client-bubble{width:46px;height:46px;border-radius:50%;background:#14181d;border:2px solid #fff;box-shadow:0 0 0 1px var(--line),0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center;overflow:hidden;flex:none}
+  .client-bubble img{width:40px;height:40px;object-fit:contain;display:block}
+  .prepared-for{display:flex;align-items:center;gap:12px}
+  .hero-client{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .hero-client .client-bubble{width:58px;height:58px}
+  .hero-client .client-bubble img{width:50px;height:50px}
+  .hero-client .pf-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:700}
+  .hero-client .pf-name{font-size:19px;font-weight:800;line-height:1.2}
+  .topbar-title{font-weight:700;font-size:14px;line-height:1.2}
+  .topbar-sub{font-size:12px;color:var(--muted)}
+  .topbar-meta{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);line-height:1.4}
+  .topbar-meta strong{color:var(--ink);font-size:13px}
+  .subnav{background:var(--nav);border-bottom:1px solid var(--line);position:sticky;top:57px;z-index:19}
+  .subnav-inner{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:2px;flex-wrap:wrap}
+  .subnav a{color:var(--muted);font-size:13.5px;font-weight:600;padding:12px 12px;border-bottom:3px solid transparent;display:inline-flex;align-items:center;min-height:44px}
+  .subnav a:hover{color:var(--tangen);border-bottom-color:var(--tangen)}
+  .subnav a.active{color:var(--tangen);border-bottom-color:var(--tangen)}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 40px;position:relative;z-index:1}
+  /* Ambient background — decorative only, always behind content */
+  .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .ambient span{position:absolute;bottom:-56px;opacity:0;line-height:1;animation:floatUp linear infinite;will-change:transform,opacity}
+  @keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(-4deg);opacity:0}10%{opacity:var(--o,.1)}85%{opacity:var(--o,.1)}100%{transform:translate3d(18px,-110vh,0) rotate(5deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){.ambient{display:none}}
+  @media print{.ambient{display:none}}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#7E0F1D 0%,#A31624 55%,#BF1F2E 100%);color:#fff;border-radius:14px;padding:28px 28px 24px;box-shadow:var(--shadow)}
+  .hero-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
+  .hero h1{margin:6px 0 6px;font-size:32px;line-height:1.15;letter-spacing:-.02em}
+  .hero p.lead{margin:0;max-width:760px;opacity:.92;font-size:15.5px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;opacity:.95}
+  .hero-meta span b{font-weight:700}
+  /* TLDR */
+  .tldr{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+  .tldr-head{padding:16px 20px 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .tldr-head h2{margin:0;font-size:18px}
+  .tldr-head .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--green);color:#fff;padding:3px 8px;border-radius:999px}
+  .tldr-head p{margin:0;color:var(--muted);font-size:13px}
+  .tldr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:14px 8px 6px}
+  .tldr-item{padding:10px 14px;border-right:1px solid var(--line2)}
+  .tldr-item:nth-child(4n){border-right:none}
+  .tldr-item:nth-child(n+5){border-top:1px solid var(--line2)}
+  .tldr-label{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .tldr-value{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+  .tldr-value small{font-size:14px;font-weight:600;color:var(--muted)}
+  .tldr-note{font-size:12.5px;color:var(--muted);margin-top:4px}
+  /* Facebook-style positive delta: bright green pill with up arrow */
+  .up,.fb-up{display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green);font-weight:700;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap;vertical-align:middle}
+  .up::before,.fb-up::before{content:"▲";font-size:8.5px;line-height:1}
+  .kpi-sub .up{font-size:12px}
+  .tldr-foot{padding:12px 20px 16px;border-top:1px solid var(--line2);font-size:13.5px;color:var(--muted);background:var(--green-bg)}
+  .tldr-foot strong{color:var(--ink)}
+  /* Sections */
+  section{margin-top:28px;scroll-margin-top:118px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .sec-head h2{margin:0;font-size:20px;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+  .sec-head .range{margin-left:auto;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+  .card + .card{margin-top:14px}
+  .card h3{margin:0 0 10px;font-size:15.5px}
+  .card p{margin:0 0 10px;color:var(--muted);font-size:14px}
+  .card p:last-child{margin-bottom:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .kpi-label{font-size:12px;color:var(--muted);font-weight:600}
+  .kpi-value{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .kpi-sub{font-size:12.5px;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle}
+  .badge-green{background:var(--green-bg);color:var(--green)}
+  .badge-blue{background:var(--blue-soft);color:var(--blue-dark)}
+  @media (prefers-color-scheme: dark){.badge-blue{color:#8ab8ff}}
+  /* Tables - Ads Manager style */
+  .table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{background:#f5f6f7;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  @media (prefers-color-scheme: dark){thead th{background:#2f3031}}
+  thead th.num, tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.total td{font-weight:700;background:#f5f6f7}
+  @media (prefers-color-scheme: dark){tbody tr.total td{background:#2f3031}}
+  .obj{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--blue-soft);color:var(--blue-dark)}
+  @media (prefers-color-scheme: dark){.obj{color:#8ab8ff}}
+  /* Charts */
+  .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .dot{width:10px;height:10px;border-radius:2px;display:inline-block;vertical-align:middle;margin-right:5px}
+  svg text{font-family:inherit}
+  /* Demographics */
+  .demo-flex{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .demo-legend{flex:1;min-width:220px}
+  .demo-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+  .demo-row:last-child{border-bottom:none}
+  .bar-row{display:grid;grid-template-columns:52px 1fr 118px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+  .bar-track{height:22px;background:var(--line2);border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--blue);border-radius:4px;min-width:3px}
+  .bar-fill.alt{background:#42a5f5}
+  .bar-fill.teal{background:var(--teal)}
+  /* Funnel */
+  .funnel{display:flex;flex-direction:column;gap:6px}
+  .funnel-step{display:flex;align-items:center;gap:12px}
+  .funnel-bar{height:38px;border-radius:6px;background:var(--blue);color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:13.5px;min-width:110px;white-space:nowrap}
+  .funnel-step:nth-child(2) .funnel-bar{background:#2b88f5}.funnel-step:nth-child(3) .funnel-bar{background:#42a5f5}
+  .funnel-step:nth-child(4) .funnel-bar{background:#64b5f6}.funnel-step:nth-child(5) .funnel-bar{background:#90caf9;color:#0b2a52}
+  .funnel-step:nth-child(6) .funnel-bar{background:#0a7a42}.funnel-step:nth-child(7) .funnel-bar{background:#065c31}
+  .funnel-label{font-size:13px;color:var(--muted)}
+  .funnel-label strong{color:var(--ink)}
+  /* Growth */
+  .growth-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .growth-stat{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--card)}
+  .growth-stat .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .growth-stat .l{font-size:12.5px;color:var(--muted);font-weight:600}
+  /* Lists */
+  ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  ul.clean li{margin-bottom:6px}
+  ul.clean li strong{color:var(--ink)}
+  .rec-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .rec{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+  .rec:last-child{border-bottom:none;padding-bottom:0}
+  .rec:first-child{padding-top:0}
+  .rec h4{margin:0 0 3px;font-size:14.5px}
+  .rec p{margin:0;font-size:13.5px;color:var(--muted)}
+  .callout{border-radius:8px;padding:14px 16px;font-size:14px}
+  .callout-blue{background:var(--blue-soft);border:1px solid color-mix(in srgb, var(--blue) 25%, transparent)}
+  .callout-green{background:var(--green-bg);border:1px solid color-mix(in srgb, var(--green) 25%, transparent)}
+  .callout p{color:var(--ink)}
+  .foot{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .foot strong{color:var(--ink)}
+  .small{font-size:12.5px;color:var(--muted)}
+  .nowrap{white-space:nowrap}
+  @media (max-width:900px){
+    .tldr-grid{grid-template-columns:repeat(2,1fr)}
+    .tldr-item:nth-child(4n){border-right:1px solid var(--line2)}
+    .tldr-item:nth-child(2n){border-right:none}
+    .tldr-item:nth-child(n+3){border-top:1px solid var(--line2)}
+    .kpi-row{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3,.growth-hero{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    .hero{padding:22px 18px}
+    .topbar-meta{display:none}
+    .subnav{position:static}
+    section{scroll-margin-top:150px}
+    .tldr{scroll-margin-top:150px}
+  }
+  @media (max-width:720px){
+    .table-wrap{border:none;box-shadow:none;background:transparent}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tbody tr{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:8px 6px;box-shadow:var(--shadow)}
+    tbody td{border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;gap:16px;padding:8px 10px;text-align:right}
+    tbody td:first-child{text-align:left;font-weight:700;justify-content:flex-start}
+    tbody td::before{content:attr(data-l);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;text-align:left;padding-top:2px}
+    tbody td:first-child::before{content:""}
+    tbody tr.total td{background:transparent}
+    .bar-row{grid-template-columns:40px 1fr 118px;font-size:12px}
+    .funnel-bar{min-width:86px;font-size:12.5px}
+  }
+  @media print{
+    .topbar,.subnav{position:static}
+    body{background:#fff}
+    .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    section{break-inside:avoid-page}
+    .card,.kpi,.table-wrap{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-dot" aria-hidden="true">f</div>
+    <div>
+      <div class="topbar-title">Ads Manager — Campaign Report</div>
+      <div class="topbar-sub">Crawl Spokane &nbsp;·&nbsp; Tangen Hospitality Ad Account</div>
+    </div>
+    <div class="prepared-for" style="margin-left:auto">
+      <div class="client-bubble"><img src="data:image/png;base64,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" alt="Tangen Hospitality logo" /></div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700">Prepared for</div>
+        <div style="font-weight:800;font-size:15px;line-height:1.2">Tangen Hospitality</div>
+      </div>
+    </div>
+    <div class="topbar-meta" style="margin-left:0">
+      <strong>Reporting period: Dec 1–12, 2026</strong><br>
+      Prepared by BarCrawling.app &nbsp;·&nbsp; Dec 13, 2026
+    </div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Report sections">
+  <div class="subnav-inner">
+    <a href="#summary" class="active">Summary</a>
+    <a href="#objectives">Objectives</a>
+    <a href="#performance">Performance</a>
+    <a href="#campaigns">Campaigns</a>
+    <a href="#sales">Ticket Sales</a>
+    <a href="#audience">Audience</a>
+    <a href="#growth">Page Growth</a>
+    <a href="#content">Top Content</a>
+    <a href="#tracking">Tracking &amp; Pixel</a>
+    <a href="#outlook">CPA &amp; Next Campaign</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-client">
+      <div class="client-bubble"><img src="data:image/png;base64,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" alt="Tangen Hospitality logo" /></div>
+      <div>
+        <div class="pf-label">Prepared for</div>
+        <div class="pf-name">Tangen Hospitality</div>
+      </div>
+    </div>
+    <div class="hero-eyebrow">Campaign Report · Final Results</div>
+    <h1>Naughty or Nice 2 — Campaign Report</h1>
+    <p class="lead">Complete performance review for the Naughty or Nice 2 bar crawl promotion: paid media, ticket sales, audience growth, and the measurement foundation now in place for every future crawl.</p>
+    <div class="hero-meta">
+      <span><b>Client:</b> Tangen Hospitality</span>
+      <span><b>Page:</b> Crawl Spokane</span>
+      <span><b>Event:</b> Saturday, Dec 12, 2026 · 5:00–10:00 PM PST</span>
+    </div>
+  </div>
+
+  <!-- TL;DR / EXECUTIVE SUMMARY -->
+  <div class="tldr" id="summary">
+    <div class="tldr-head">
+      <h2>Executive Summary</h2><span class="tag">TL;DR — Baseline Results</span>
+      <p>All figures verified · Ad delivery Dec 1–12, 2026 unless otherwise labeled</p>
+    </div>
+    <div class="tldr-grid">
+      <div class="tldr-item"><div class="tldr-label">Ad Spend</div><div class="tldr-value">$748.08</div><div class="tldr-note">Within $750 campaign cap</div></div>
+      <div class="tldr-item"><div class="tldr-label">Impressions</div><div class="tldr-value">19,797</div><div class="tldr-note"><span class="up">Reach 8,221 people</span> · Frequency 2.41</div></div>
+      <div class="tldr-item"><div class="tldr-label">Clicks (All)</div><div class="tldr-value">983</div><div class="tldr-note">256 link clicks · 202 unique</div></div>
+      <div class="tldr-item"><div class="tldr-label">Tickets Sold — All Sources</div><div class="tldr-value">43</div><div class="tldr-note">Total sold during the flight · 16 orders · $565.00 gross revenue</div></div>
+      <div class="tldr-item"><div class="tldr-label">Blended Cost Per Ticket Sold</div><div class="tldr-value">$17.40</div><div class="tldr-note">$748.08 ad spend ÷ 43 tickets sold (all sources) — baseline established</div></div>
+      <div class="tldr-item"><div class="tldr-label">Page Followers</div><div class="tldr-value">246</div><div class="tldr-note"><span class="up">+25 net</span> in campaign window, 0 unfollows</div></div>
+      <div class="tldr-item"><div class="tldr-label">Page Engagement</div><div class="tldr-value">845</div><div class="tldr-note"><span class="up">+16,800%</span> vs. 5 in prior period · Window Nov 29–Dec 12</div></div>
+      <div class="tldr-item"><div class="tldr-label">Page Views</div><div class="tldr-value">17,459</div><div class="tldr-note"><span class="up">+7,983%</span> vs. 216 prior period</div></div>
+    </div>
+    <div class="tldr-foot">
+      <strong>What this campaign delivered:</strong> 43 tickets sold across 16 orders, 19,797 ad impressions reaching 8,221 people in the Spokane market, and a Crawl Spokane Page transformed from quiet to active — 17,459 views, 1,111 profile visits, and 25 new followers in the campaign window. Just as importantly, the campaign established the complete measurement foundation — live pixels, a full purchase history, proven creative, and a defined buying audience — that every future campaign builds on, with the objective of lowering acquisition cost and increasing ticket volume. The 43 tickets are total sales across all sources during the flight window.
+    </div>
+  </div>
+
+  <!-- OBJECTIVES -->
+  <section id="objectives">
+    <div class="sec-head"><h2>Objectives</h2><p>What the campaign was built to achieve</p></div>
+    <div class="grid3">
+      <div class="card"><h3>1 · Drive Ticket Sales</h3><p>Promote Naughty or Nice 2 across Facebook and Instagram and convert Spokane-area interest into completed ticket purchases on BarCrawling.app.</p><p><strong style="color:var(--ink)">Result: 43 tickets · 16 orders · $565.00 gross revenue</strong></p></div>
+      <div class="card"><h3>2 · Build the Audience</h3><p>Grow the Crawl Spokane Page into an active, engaged local audience that Tangen Hospitality retains for every future crawl and event.</p><p><strong style="color:var(--ink)">Result: 246 followers</strong> <span class="fb-up">+25 net</span> <span class="fb-up">Engagement +16,800%</span></p></div>
+      <div class="card"><h3>3 · Establish Measurement</h3><p>Install and validate end-to-end tracking — pixels on the ticket page and platform-wide — so every sale is recorded and future campaigns can optimize against real purchase data.</p><p><strong style="color:var(--ink)">Result: 16 of 16 orders recorded in the app sales log · $565 of $565 logged</strong></p></div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE KPIs -->
+  <section id="performance">
+    <div class="sec-head"><h2>Performance</h2><p>Paid media delivery — all campaigns combined</p><span class="range">Dec 1–12, 2026 · Tangen Hospitality ad account</span></div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">Impressions</div><div class="kpi-value">19,797</div><div class="kpi-sub"><span class="up">Reach 8,221</span> · Frequency 2.41</div></div>
+      <div class="kpi"><div class="kpi-label">CTR (All)</div><div class="kpi-value">4.97%</div><div class="kpi-sub">983 clicks (all) · CPC (all) $0.76</div></div>
+      <div class="kpi"><div class="kpi-label">Link Clicks</div><div class="kpi-value">256</div><div class="kpi-sub">202 unique · Link CTR 1.29% · Cost per link click $2.92</div></div>
+      <div class="kpi"><div class="kpi-label">CPM</div><div class="kpi-value">$37.79</div><div class="kpi-sub">167 landing page views · 14 initiated checkouts (ads)</div></div>
+      <div class="kpi"><div class="kpi-label">Page Engagement (Ads)</div><div class="kpi-value">2,920</div><div class="kpi-sub">Post engagement 2,917</div></div>
+      <div class="kpi"><div class="kpi-label">Ticket Page Views</div><div class="kpi-value">509</div><div class="kpi-sub">472 distinct viewers · 9.1% tickets per viewer (43 ÷ 472) · 3.4% order conversion (16 ÷ 472)*</div></div>
+      <div class="kpi"><div class="kpi-label">Average Order Value</div><div class="kpi-value">$35.31</div><div class="kpi-sub">Average ticket $13.14 · Group packs drove basket size</div></div>
+      <div class="kpi"><div class="kpi-label">Blended Cost Per Ticket Sold</div><div class="kpi-value">$17.40</div><div class="kpi-sub">Baseline — total ad spend ÷ total tickets sold, all sources</div></div>
+    </div>
+    <p class="small" style="margin-top:8px">* Ticket page figures are the final Dec 13 read (509 views / 472 viewers). The Dec 12 snapshot read 497 views / 461 viewers / 9.3%. CTR and CPC in this report are all-clicks metrics unless labeled as link clicks. Page engagement (2,920) and post engagement (2,917) are distinct Ads Manager metrics — Page-level vs. post-level counts account for the 3-unit difference.</p>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Daily Delivery — Spend &amp; Impressions</h3>
+      <div class="chart-legend"><span><span class="dot" style="background:var(--blue)"></span>Impressions (bars)</span><span><span class="dot" style="background:#0a7a42;border-radius:50%"></span>Spend $ (line)</span></div>
+      <svg viewBox="0 0 860 242" width="100%" role="img" aria-label="Bar chart of daily impressions with spend line, December 1 to 12">
+        <!-- gridlines -->
+        <line x1="48" y1="30" x2="840" y2="30" stroke="var(--line2)" stroke-width="1"/><line x1="48" y1="90" x2="840" y2="90" stroke="var(--line2)" stroke-width="1"/><line x1="48" y1="150" x2="840" y2="150" stroke="var(--line2)" stroke-width="1"/><line x1="48" y1="210" x2="840" y2="210" stroke="var(--line)" stroke-width="1"/>
+        <text x="42" y="34" text-anchor="end" font-size="10" fill="var(--muted)">2,500</text><text x="42" y="154" text-anchor="end" font-size="10" fill="var(--muted)">1,250</text><text x="42" y="214" text-anchor="end" font-size="10" fill="var(--muted)">0</text>
+        <!-- bars: impressions scaled, max 2261 -> height 180, baseline y=210 -->
+        <g fill="#1877F2">
+          <rect x="62" y="51" width="42" height="159" rx="3"/><rect x="128" y="132" width="42" height="78" rx="3"/><rect x="194" y="112" width="42" height="98" rx="3"/><rect x="260" y="77" width="42" height="133" rx="3"/><rect x="326" y="30" width="42" height="180" rx="3"/><rect x="392" y="41" width="42" height="169" rx="3"/><rect x="458" y="47" width="42" height="163" rx="3"/><rect x="524" y="70" width="42" height="140" rx="3"/><rect x="590" y="64" width="42" height="146" rx="3"/><rect x="656" y="49" width="42" height="161" rx="3"/><rect x="722" y="96" width="42" height="114" rx="3"/><rect x="788" y="175" width="42" height="35" rx="3"/>
+        </g>
+        <!-- spend line scaled: $90 -> y=30, $0 -> y=210 ; y = 210 - spend*2 -->
+        <polyline points="83,93 149,112 215,83 281,36 347,53 413,86 479,69 545,63 611,84 677,48 743,109 809,186" fill="none" stroke="#0a7a42" stroke-width="2.5" stroke-linejoin="round"/>
+        <g fill="#0a7a42"><circle cx="83" cy="93" r="3.5"/><circle cx="149" cy="112" r="3.5"/><circle cx="215" cy="83" r="3.5"/><circle cx="281" cy="36" r="3.5"/><circle cx="347" cy="53" r="3.5"/><circle cx="413" cy="86" r="3.5"/><circle cx="479" cy="69" r="3.5"/><circle cx="545" cy="63" r="3.5"/><circle cx="611" cy="84" r="3.5"/><circle cx="677" cy="48" r="3.5"/><circle cx="743" cy="109" r="3.5"/><circle cx="809" cy="186" r="3.5"/></g>
+        <g font-size="10.5" fill="var(--muted)" text-anchor="middle">
+          <text x="83" y="230">Dec 1</text><text x="149" y="230">Dec 2</text><text x="215" y="230">Dec 3</text><text x="281" y="230">Dec 4</text><text x="347" y="230">Dec 5</text><text x="413" y="230">Dec 6</text><text x="479" y="230">Dec 7</text><text x="545" y="230">Dec 8</text><text x="611" y="230">Dec 9</text><text x="677" y="230">Dec 10</text><text x="743" y="230">Dec 11</text><text x="809" y="230">Dec 12</text>
+        </g>
+        <g font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="600">
+          <text x="83" y="44">1,993</text><text x="347" y="23">2,261</text><text x="413" y="34">2,127</text><text x="677" y="42">2,021</text><text x="809" y="168">445</text>
+        </g>
+      </svg>
+      <p class="small" style="margin-top:6px">Delivery ran at roughly 1,400–2,300 impressions on most days, with a lower Dec 2–3 (978 and 1,224 impressions) and an event-day taper on Dec 12 (445 impressions on $12.25 spend) as the campaign concluded. Dec 12 link clicks were not returned by Ads Manager for the event-day row (shown as — in the table, not zero); the 256 link-click total is the campaign-level Ads Manager figure.</p>
+      <div class="table-wrap" style="margin-top:10px;box-shadow:none">
+        <table aria-label="Daily performance">
+          <thead><tr><th>Date</th><th class="num">Spend</th><th class="num">Impressions</th><th class="num">Clicks (All)</th><th class="num">Link Clicks</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 1</td><td class="num" data-l="Spend">$58.39</td><td class="num" data-l="Impr.">1,993</td><td class="num" data-l="Clicks">123</td><td class="num" data-l="Link">46</td></tr>
+            <tr><td>Dec 2</td><td class="num" data-l="Spend">$48.87</td><td class="num" data-l="Impr.">978</td><td class="num" data-l="Clicks">65</td><td class="num" data-l="Link">38</td></tr>
+            <tr><td>Dec 3</td><td class="num" data-l="Spend">$63.57</td><td class="num" data-l="Impr.">1,224</td><td class="num" data-l="Clicks">66</td><td class="num" data-l="Link">27</td></tr>
+            <tr><td>Dec 4</td><td class="num" data-l="Spend">$86.79</td><td class="num" data-l="Impr.">1,668</td><td class="num" data-l="Clicks">87</td><td class="num" data-l="Link">33</td></tr>
+            <tr><td>Dec 5</td><td class="num" data-l="Spend">$78.43</td><td class="num" data-l="Impr.">2,261</td><td class="num" data-l="Clicks">120</td><td class="num" data-l="Link">32</td></tr>
+            <tr><td>Dec 6</td><td class="num" data-l="Spend">$61.89</td><td class="num" data-l="Impr.">2,127</td><td class="num" data-l="Clicks">89</td><td class="num" data-l="Link">14</td></tr>
+            <tr><td>Dec 7</td><td class="num" data-l="Spend">$70.41</td><td class="num" data-l="Impr.">2,046</td><td class="num" data-l="Clicks">83</td><td class="num" data-l="Link">16</td></tr>
+            <tr><td>Dec 8</td><td class="num" data-l="Spend">$73.37</td><td class="num" data-l="Impr.">1,764</td><td class="num" data-l="Clicks">84</td><td class="num" data-l="Link">16</td></tr>
+            <tr><td>Dec 9</td><td class="num" data-l="Spend">$63.00</td><td class="num" data-l="Impr.">1,839</td><td class="num" data-l="Clicks">60</td><td class="num" data-l="Link">9</td></tr>
+            <tr><td>Dec 10</td><td class="num" data-l="Spend">$80.81</td><td class="num" data-l="Impr.">2,021</td><td class="num" data-l="Clicks">102</td><td class="num" data-l="Link">20</td></tr>
+            <tr><td>Dec 11</td><td class="num" data-l="Spend">$50.30</td><td class="num" data-l="Impr.">1,431</td><td class="num" data-l="Clicks">75</td><td class="num" data-l="Link">5</td></tr>
+            <tr><td>Dec 12 — event day</td><td class="num" data-l="Spend">$12.25</td><td class="num" data-l="Impr.">445</td><td class="num" data-l="Clicks">29</td><td class="num" data-l="Link">—</td></tr>
+            <tr class="total"><td>Total</td><td class="num" data-l="Spend">$748.08</td><td class="num" data-l="Impr.">19,797</td><td class="num" data-l="Clicks">983</td><td class="num" data-l="Link">256</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPAIGNS -->
+  <section id="campaigns">
+    <div class="sec-head"><h2>Campaigns</h2><p>Breakdown by campaign — Ads Manager view</p><span class="range">Dec 1–12, 2026</span></div>
+    <div class="table-wrap">
+      <table aria-label="Campaign breakdown">
+        <thead><tr><th>Campaign</th><th>Objective</th><th class="num">Spend</th><th class="num">Impr.</th><th class="num">Reach</th><th class="num">Clicks</th><th class="num">Link Clicks</th><th class="num">CTR (all)</th><th class="num">CPC (all)</th><th class="num">CPM</th><th>Results</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Naughty or Nice 2 — Engagement</td><td><span class="obj">Engagement</span></td>
+            <td class="num" data-l="Spend">$444.20</td><td class="num" data-l="Impr.">13,041</td><td class="num" data-l="Reach">5,644</td><td class="num" data-l="Clicks">580</td><td class="num" data-l="Link">84</td><td class="num" data-l="CTR">4.45%</td><td class="num" data-l="CPC">$0.77</td><td class="num" data-l="CPM">$34.06</td>
+            <td data-l="Results">879 interactions @ $0.51</td>
+          </tr>
+          <tr>
+            <td>Naughty or Nice 2 — Ticket Sales</td><td><span class="obj">Sales</span></td>
+            <td class="num" data-l="Spend">$266.34</td><td class="num" data-l="Impr.">5,963</td><td class="num" data-l="Reach">2,681</td><td class="num" data-l="Clicks">364</td><td class="num" data-l="Link">167</td><td class="num" data-l="CTR">6.10%</td><td class="num" data-l="CPC">$0.73</td><td class="num" data-l="CPM">$44.67</td>
+            <td data-l="Results">105 landing page views · 9 initiated checkouts</td>
+          </tr>
+          <tr>
+            <td>Event: Naughty or Nice 2 (2 event ads, combined)</td><td><span class="obj">Conversions</span></td>
+            <td class="num" data-l="Spend">$37.54</td><td class="num" data-l="Impr.">793</td><td class="num" data-l="Reach">—</td><td class="num" data-l="Clicks">39</td><td class="num" data-l="Link">5</td><td class="num" data-l="CTR">5.25% / 4.67%</td><td class="num" data-l="CPC">$1.30 / $0.67</td><td class="num" data-l="CPM">$68.34 / $31.33</td>
+            <td data-l="Results">4 landing page views</td>
+          </tr>
+          <tr class="total"><td>All Campaigns — Total tickets sold during flight (all sources): 43</td><td></td><td class="num" data-l="Spend">$748.08</td><td class="num" data-l="Impr.">19,797</td><td class="num" data-l="Reach">8,221</td><td class="num" data-l="Clicks">983</td><td class="num" data-l="Link">256</td><td class="num" data-l="CTR">4.97%</td><td class="num" data-l="CPC">$0.76</td><td class="num" data-l="CPM">$37.79</td><td data-l="Results">43 tickets · $565.00 gross revenue</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px">Event-ad row combines two event ads ($23.44 + $14.10 = $37.54; 793 impressions combined). Per-ad CTR/CPC/CPM shown for each of the two ads. Campaign reach is de-duplicated across campaigns, so the campaign reach rows do not sum to the 8,221 total.</p>
+
+    <div class="card">
+      <h3>Top Ads by Spend</h3>
+      <p style="margin-bottom:12px"><strong style="color:var(--ink)">Link clicks were a major result of this flight: 256 link clicks in total</strong> (202 unique) at $2.92 per link click, out of 983 total clicks. The Event Promotion ad in the Engagement campaign was the single biggest link-click driver of any ad — <strong style="color:var(--ink)">80 link clicks</strong> — and the two Event Promotion ads together delivered <strong style="color:var(--ink)">138 link clicks</strong>. Every top ad's link clicks are shown in the table below.</p>
+      <div class="table-wrap" style="box-shadow:none">
+        <table aria-label="Top ads">
+          <thead><tr><th>Ad</th><th>Campaign</th><th class="num">Spend</th><th class="num">Impr.</th><th class="num">Clicks</th><th class="num">Link Clicks</th><th>Highlight</th></tr></thead>
+          <tbody>
+            <tr><td>Event Promotion</td><td>Engagement</td><td class="num" data-l="Spend">$386.41</td><td class="num" data-l="Impr.">10,764</td><td class="num" data-l="Clicks">456</td><td class="num" data-l="Link"><strong>80</strong></td><td data-l="Highlight"><strong>80 link clicks — #1 ad for link clicks</strong> · 77 unique · 705 interactions @ $0.55 · 54 landing page views</td></tr>
+            <tr><td>Event Promotion</td><td>Ticket Sales</td><td class="num" data-l="Spend">$107.71</td><td class="num" data-l="Impr.">2,071</td><td class="num" data-l="Clicks">140</td><td class="num" data-l="Link"><strong>58</strong></td><td data-l="Highlight">58 link clicks · 40 landing page views</td></tr>
+            <tr><td>Grinch Cut</td><td>—</td><td class="num" data-l="Spend">$45.64</td><td class="num" data-l="Impr.">992</td><td class="num" data-l="Clicks">54</td><td class="num" data-l="Link">30</td><td data-l="Highlight">30 link clicks — strong link-click efficiency @ $1.52 per link click</td></tr>
+            <tr><td>Reels Collage</td><td>—</td><td class="num" data-l="Spend">$37.54</td><td class="num" data-l="Impr.">729</td><td class="num" data-l="Clicks">51</td><td class="num" data-l="Link">27</td><td data-l="Highlight">27 link clicks · CTR (all) 7.00%</td></tr>
+            <tr><td>POV Video</td><td>—</td><td class="num" data-l="Spend">$24.47</td><td class="num" data-l="Impr.">868</td><td class="num" data-l="Clicks">66</td><td class="num" data-l="Link">1</td><td data-l="Highlight">CTR (all) 7.60% · 72 interactions @ $0.34 — lowest cost per interaction; interaction-led creative</td></tr>
+            <tr class="total"><td>Top 5 Ads Combined</td><td></td><td class="num" data-l="Spend">$601.77</td><td class="num" data-l="Impr.">15,424</td><td class="num" data-l="Clicks">767</td><td class="num" data-l="Link">196</td><td data-l="Highlight">196 of 256 total link clicks (77%) came from these 5 ads</td></tr>
+            <tr class="total"><td>All Ads — Campaign Total</td><td></td><td class="num" data-l="Spend">$748.08</td><td class="num" data-l="Impr.">19,797</td><td class="num" data-l="Clicks">983</td><td class="num" data-l="Link">256</td><td data-l="Highlight">256 link clicks · 202 unique · $2.92 per link click</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px">Creative learning: Event Promotion drove both scale and traffic — 80 link clicks from the Engagement version and 58 from the Ticket Sales version, 138 combined. Short-form video led on efficiency: POV Video delivered the highest all-clicks click-through rate (7.60%) and the lowest cost per interaction ($0.34); Reels Collage followed at 7.00% CTR with 27 link clicks, and Grinch Cut delivered 30 link clicks at $1.52 each. These are the creative formats carried forward as proven winners for the next campaign.</p>
+    </div>
+  </section>
+
+  <!-- TICKET SALES -->
+  <section id="sales">
+    <div class="sec-head"><h2>Ticket Sales</h2><p>Confirmed sales — reconciled across Stripe and BarCrawling.app</p><span class="range">Event Dec 12, 2026 · Capacity 500</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Sales by Ticket Type</h3>
+        <div class="table-wrap" style="box-shadow:none">
+          <table aria-label="Sales by ticket type">
+            <thead><tr><th>Ticket</th><th class="num">Tickets</th><th class="num">Orders</th><th class="num">Gross Revenue</th></tr></thead>
+            <tbody>
+              <tr><td>General Admission — $15</td><td class="num" data-l="Tickets">11</td><td class="num" data-l="Orders">8</td><td class="num" data-l="Revenue">$165.00</td></tr>
+              <tr><td>Group Pack ×4 — $50</td><td class="num" data-l="Tickets">32</td><td class="num" data-l="Orders">8</td><td class="num" data-l="Revenue">$400.00</td></tr>
+              <tr class="total"><td>Total Sold</td><td class="num" data-l="Tickets">43</td><td class="num" data-l="Orders">16</td><td class="num" data-l="Revenue">$565.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px"><strong style="color:var(--ink)">Buyers came as groups:</strong> Group Packs accounted for 74% of all tickets and 71% of revenue. The group offer was the single strongest sales driver in the campaign and stays front and center in future creative.</p>
+        <p>Capacity utilization: 43 of 500 (8.6%). Average order $35.31 · Average ticket $13.14.</p>
+      </div>
+      <div class="card">
+        <h3>Reconciliation &amp; Fulfillment</h3>
+        <ul class="clean" style="padding-left:18px;margin-top:0">
+          <li><strong>Records agree to the dollar:</strong> Stripe shows 15 non-refunded payments totaling $565.00 gross; the app shows 16 orders — one $65 combined Stripe payment covered a GA + Group Pack order. Total: <strong>$565.00</strong>.</li>
+          <li><strong>Every paid ticket issued</strong> with a valid QR code for door check-in.</li>
+          <li><strong>Guest / door-hold orders:</strong> 10 orders · 28 tickets · $360 — held for door admission by Stripe receipt. Named orders: 6 orders · 15 tickets · $205.</li>
+          <li><strong>Excluded from sales:</strong> 1 comp ticket; one separate $65 checkout refunded the same day.</li>
+          <li><strong>Email delivery:</strong> 62 emails sent · 24 opened (39%) · 7 clicked (11%). All 5 of 5 ticket-access emails delivered.</li>
+          <li><strong>Promoter links:</strong> 4 clicks tracked · 0 attributed sales in this flight.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section id="audience">
+    <div class="sec-head"><h2>Audience Insights</h2><p>Who the ads reached, and who responded</p><span class="range">Ad delivery Dec 1–12, 2026</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Delivery by Gender</h3>
+        <div class="demo-flex">
+          <svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="Donut chart: women 56 percent of impressions, men 43 percent, unknown 1.19 percent">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line2)" stroke-width="18"/>
+            <!-- circumference 301.6 : women 56% = 168.9, men 43% = 129.7, unknown 1% = 3 -->
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#E75480" stroke-width="18" stroke-dasharray="168.9 301.6" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#1877F2" stroke-width="18" stroke-dasharray="129.7 301.6" stroke-dashoffset="-168.9" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#b0b3b8" stroke-width="18" stroke-dasharray="3 301.6" stroke-dashoffset="-298.6" transform="rotate(-90 60 60)"/>
+            <text x="60" y="57" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">19,797</text>
+            <text x="60" y="73" text-anchor="middle" font-size="10" fill="var(--muted)">impressions</text>
+          </svg>
+          <div class="demo-legend">
+            <div class="demo-row"><span><span class="dot" style="background:var(--pink)"></span><strong>Women — 56%</strong></span><span>11,072 impr. · $478.30</span></div>
+            <div class="demo-row"><span><span class="dot" style="background:var(--blue)"></span><strong>Men — 43%</strong></span><span>8,489 impr. · $263.17</span></div>
+            <div class="demo-row"><span><span class="dot" style="background:#b0b3b8"></span><strong>Unknown — 1.19%</strong></span><span>236 impr. · $6.61</span></div>
+          </div>
+        </div>
+        <div class="table-wrap" style="box-shadow:none;margin-top:12px">
+          <table aria-label="Gender breakdown">
+            <thead><tr><th>Audience</th><th class="num">Reach</th><th class="num">Clicks</th><th class="num">Link Clicks</th><th class="num">CTR</th><th class="num">LPV</th></tr></thead>
+            <tbody>
+              <tr><td>Women</td><td class="num" data-l="Reach">4,713</td><td class="num" data-l="Clicks">593</td><td class="num" data-l="Link">146</td><td class="num" data-l="CTR">5.36%</td><td class="num" data-l="LPV">105</td></tr>
+              <tr><td>Men</td><td class="num" data-l="Reach">3,457</td><td class="num" data-l="Clicks">380</td><td class="num" data-l="Link">106</td><td class="num" data-l="CTR">4.48%</td><td class="num" data-l="LPV">59</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">Women drove the campaign: higher reach, higher click-through (5.36% vs. 4.48%), and nearly double the landing page views (105 vs. 59). Gender rows cover classified delivery only: the 56% / 43% figures are shares of total impressions including the 1.19% unknown, and reach, clicks, and link clicks for unclassified delivery are not broken out by gender, so the gender rows do not sum to campaign totals.</p>
+      </div>
+      <div class="card">
+        <h3>Delivery by Age — Impressions</h3>
+        <div class="bar-row"><span>18–24</span><div class="bar-track"><div class="bar-fill alt" style="width:78%"></div></div><span class="nowrap">3,850 · 100 clicks</span></div>
+        <div class="bar-row"><span>25–34</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="nowrap">4,905 · 171 clicks</span></div>
+        <div class="bar-row"><span>35–44</span><div class="bar-track"><div class="bar-fill" style="width:64%"></div></div><span class="nowrap">3,121 · 183 clicks</span></div>
+        <div class="bar-row"><span>45–54</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><span class="nowrap">2,713 · 165 clicks</span></div>
+        <div class="bar-row"><span>55–64</span><div class="bar-track"><div class="bar-fill alt" style="width:41%"></div></div><span class="nowrap">2,030 · 133 clicks</span></div>
+        <div class="bar-row"><span>65+</span><div class="bar-track"><div class="bar-fill alt" style="width:65%"></div></div><span class="nowrap">3,177 · 231 clicks</span></div>
+        <p class="small" style="margin-top:8px">Plus 1 impression ($0.01 spend) with age not classified, reconciling the age rows to the 19,797-impression total. Clicks by age are clicks (all).</p>
+        <div class="callout callout-blue" style="margin-top:12px"><p style="margin:0"><strong>Strongest ad response: women 35–54.</strong> Women aged 45–54 and 35–44 produced the highest link clicks and landing page views of any segment (age detail — link clicks / landing page views: 35–44: 63 / 37 · 45–54: 55 / 45). The 25–34 segment delivered the largest impression volume. Together, 35–54 is the strongest-responding audience and the first segment the next campaign targets. This is ad-response data; buyer-level age and gender were not collected at checkout.</p></div>
+        <h3 style="margin-top:16px">Page Follower Base — 246 Followers</h3>
+        <p>Female 63.6% · Male 36.4%. Age: 18–24 9.1% · 25–34 25.2% · 35–44 23.1% · 45–54 21.9% · 55–64 14.5% · 65+ 5.8%. Top cities: <strong style="color:var(--ink)">Spokane 113</strong> · Spokane Valley 21 — a local, event-ready audience concentrated exactly where the crawl runs. Follower percentages are as reported by Meta and may not sum to 100% due to rounding.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Platforms</h3>
+        <div class="table-wrap" style="box-shadow:none">
+          <table aria-label="Platforms">
+            <thead><tr><th>Platform</th><th class="num">Spend</th><th class="num">Impr.</th><th class="num">Reach</th><th class="num">Clicks</th><th class="num">CTR</th><th class="num">LPV</th></tr></thead>
+            <tbody>
+              <tr><td>Facebook</td><td class="num" data-l="Spend">$407.98</td><td class="num" data-l="Impr.">12,357</td><td class="num" data-l="Reach">5,207</td><td class="num" data-l="Clicks">863</td><td class="num" data-l="CTR">6.98%</td><td class="num" data-l="LPV">95</td></tr>
+              <tr><td>Instagram</td><td class="num" data-l="Spend">$331.67</td><td class="num" data-l="Impr.">7,244</td><td class="num" data-l="Reach">3,319</td><td class="num" data-l="Clicks">94</td><td class="num" data-l="CTR">1.30%</td><td class="num" data-l="LPV">72</td></tr>
+              <tr><td>Audience Network</td><td class="num" data-l="Spend">$4.77</td><td class="num" data-l="Impr.">92</td><td class="num" data-l="Reach">—</td><td class="num" data-l="Clicks">—</td><td class="num" data-l="CTR">—</td><td class="num" data-l="LPV">—</td></tr>
+              <tr><td>Unknown placements</td><td class="num" data-l="Spend">$3.66</td><td class="num" data-l="Impr.">103</td><td class="num" data-l="Reach">—</td><td class="num" data-l="Clicks">—</td><td class="num" data-l="CTR">—</td><td class="num" data-l="LPV">—</td></tr>
+              <tr class="total"><td>All Platforms</td><td class="num" data-l="Spend">$748.08</td><td class="num" data-l="Impr.">19,797</td><td class="num" data-l="Reach">8,221</td><td class="num" data-l="Clicks">983</td><td class="num" data-l="CTR">4.97%</td><td class="num" data-l="LPV">167</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:8px">Facebook CPM $33.02. Instagram contributed 86 link clicks and 72 landing page views — a strong second channel, led by Reels and Feed. The remaining $8.43 of spend (196 impressions, 26 clicks (all)) delivered outside Facebook and Instagram: Audience Network $4.77 / 92 impressions / 17 link clicks, unknown placements $3.66 / 103 impressions / 3 link clicks, plus 1 WhatsApp impression — reconciling the platform rows to the campaign totals above. Facebook and Instagram together are therefore not 100% of delivery. Reach is de-duplicated across platforms, so the platform reach figures do not sum to the total.</p>
+      </div>
+      <div class="card">
+        <h3>Top Placements</h3>
+        <div class="table-wrap" style="box-shadow:none">
+          <table aria-label="Placements">
+            <thead><tr><th>Placement</th><th class="num">Spend</th><th class="num">Impr.</th><th class="num">Clicks</th><th class="num">Link</th><th class="num">LPV</th></tr></thead>
+            <tbody>
+              <tr><td>Facebook Feed</td><td class="num" data-l="Spend">$248.10</td><td class="num" data-l="Impr.">7,335</td><td class="num" data-l="Clicks">568</td><td class="num" data-l="Link">117</td><td class="num" data-l="LPV">74</td></tr>
+              <tr><td>Instagram Feed</td><td class="num" data-l="Spend">$208.22</td><td class="num" data-l="Impr.">4,245</td><td class="num" data-l="Clicks">42</td><td class="num" data-l="Link">37</td><td class="num" data-l="LPV">27</td></tr>
+              <tr><td>Facebook Reels</td><td class="num" data-l="Spend">$144.98</td><td class="num" data-l="Impr.">4,147</td><td class="num" data-l="Clicks">279</td><td class="num" data-l="Link">23</td><td class="num" data-l="LPV">14</td></tr>
+              <tr><td>Instagram Reels</td><td class="num" data-l="Spend">$104.77</td><td class="num" data-l="Impr.">2,393</td><td class="num" data-l="Clicks">44</td><td class="num" data-l="Link">41</td><td class="num" data-l="LPV">35</td></tr>
+              <tr><td>Instagram Stories</td><td class="num" data-l="Spend">$18.64</td><td class="num" data-l="Impr.">601</td><td class="num" data-l="Clicks">—</td><td class="num" data-l="Link">—</td><td class="num" data-l="LPV">—</td></tr>
+              <tr><td>Facebook Stories</td><td class="num" data-l="Spend">$6.10</td><td class="num" data-l="Impr.">112</td><td class="num" data-l="Clicks">—</td><td class="num" data-l="Link">—</td><td class="num" data-l="LPV">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:8px">Top placements shown; the remaining spend and impressions delivered across additional placements not listed here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE GROWTH -->
+  <section id="growth">
+    <div class="sec-head"><h2>Page Growth — The Lasting Asset</h2><p>Crawl Spokane Page performance</p><span class="range">Campaign window Nov 29–Dec 12, 2026 vs. prior 14 days*</span></div>
+    <div class="card">
+      <p style="font-size:14.5px;color:var(--ink);margin-bottom:14px">The campaign converted the Crawl Spokane Page from a quiet presence into an active, growing local audience asset that Tangen Hospitality keeps for every future crawl. <strong>91.27% of the views Meta classified by follower status came from non-followers</strong> (17,083 classified views; 376 of the 17,459 views were unclassified) — the campaign reached well beyond the existing audience and brought new people to the Page.</p>
+      <div class="growth-hero">
+        <div class="growth-stat"><div class="l">Views</div><div class="v">17,459</div><div><span class="badge badge-green">▲ +7,983%</span> <span class="small">vs. 216 prior</span></div></div>
+        <div class="growth-stat"><div class="l">Unique Viewers</div><div class="v">6,655</div><div><span class="badge badge-green">▲ +6,555%</span> <span class="small">vs. 100 prior</span></div></div>
+        <div class="growth-stat"><div class="l">Profile Visits</div><div class="v">1,111</div><div><span class="badge badge-green">▲ +2,484%</span> <span class="small">vs. 43 prior</span></div></div>
+        <div class="growth-stat"><div class="l">Engagement (incl. clicks)</div><div class="v">845</div><div><span class="badge badge-green">▲ +16,800%</span> <span class="small">vs. 5 prior</span></div></div>
+        <div class="growth-stat"><div class="l">Engagement (excl. clicks)</div><div class="v">64</div><div><span class="badge badge-green">▲ +2,033%</span> <span class="small">vs. 3 prior</span></div></div>
+        <div class="growth-stat"><div class="l">New Followers — Net</div><div class="v">+25</div><div><span class="badge badge-green">▲ 25 new · 0 unfollows</span> <span class="small">vs. +1 prior · Total now 246</span></div></div>
+      </div>
+      <p class="small" style="margin-top:12px">Definitions: engagement (incl. clicks) counts all interactions with Page content, including clicks; engagement (excl. clicks) counts reactions, comments, shares, and other non-click interactions only.</p>
+      <div class="grid2" style="margin-top:14px">
+        <div>
+          <h3>Content Output</h3>
+          <p><strong style="color:var(--ink);font-size:20px">37 pieces published</strong> in the campaign window (14 photos · 15 Reels · 8 Stories), vs. 1 piece in the prior period. Consistent daily publishing across the full flight kept the event present in the Spokane feed every day of the campaign.</p>
+        </div>
+        <div>
+          <h3>Final Week Momentum — Dec 6–12 vs. Nov 29–Dec 5</h3>
+          <ul class="clean" style="margin-top:0">
+            <li>Views <strong>10,033</strong> <span class="fb-up">+35%</span> · Unique viewers <strong>3,847</strong> <span class="fb-up">+15%</span></li>
+            <li>Engagement incl. clicks <strong>645</strong> <span class="fb-up">+223%</span></li>
+            <li>Profile visits <strong>975</strong> <span class="fb-up">+617%</span> · Net followers <span class="fb-up">+20</span> in the final week alone</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">28-day view (Nov 15–Dec 12): 17,675 views · 6,735 unique viewers · 850 engagement incl. clicks · 1,154 profile visits · net followers +26 (27 new − 1 unfollow) · 38 pieces published.</p>
+      <p class="small">* Meta reporting preset: the campaign-window figures above use the closest available preset window, Nov 29–Dec 12; exact Dec 1–12 Page totals are not available from the Meta tool and are labeled as such rather than estimated.</p>
+    </div>
+  </section>
+
+  <!-- TOP CONTENT -->
+  <section id="content">
+    <div class="sec-head"><h2>Top Performing Content — Organic</h2><p>100% organic posts · No paid support behind these results · Listed posts are the photo posts returned by the Meta tool; per-item Reels and Stories metrics were not returned for this period</p><span class="range">Posted Dec 5–11, 2026 · Lifetime metrics as of Dec 13, 2026, 08:07 CST</span></div>
+    <div class="table-wrap">
+      <table aria-label="Top organic posts">
+        <thead><tr><th>#</th><th>Post</th><th class="num">Views</th><th class="num">Unique Viewers</th><th>Top Metric</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Dec 10 · Photo — “2 days. There is a game at every bar…”</td><td class="num" data-l="Views">435</td><td class="num" data-l="Unique">283</td><td data-l="Top">1 share · 15 clicks — highest reach of the flight</td></tr>
+          <tr><td>2</td><td>Dec 7 · Photo — “Who are you matching outfits with…”</td><td class="num" data-l="Views">231</td><td class="num" data-l="Unique">129</td><td data-l="Top">Group / matching-outfit angle</td></tr>
+          <tr><td>3</td><td>Dec 7 · Photo — “Do the math. $15. Six drinks…”</td><td class="num" data-l="Views">204</td><td class="num" data-l="Unique">—</td><td data-l="Top">26 engagements incl. clicks (most) · 20 clicks · 5 link clicks — the only post with link clicks</td></tr>
+          <tr><td>4</td><td>Dec 9 · Photo — Bar thank-you</td><td class="num" data-l="Views">200</td><td class="num" data-l="Unique">—</td><td data-l="Top">19 engagements</td></tr>
+          <tr><td>5</td><td>Dec 7 · Reel — “Spokane, are you ready?”</td><td class="num" data-l="Views">186</td><td class="num" data-l="Unique">—</td><td data-l="Top">13 engagements excl. clicks (most) · 1 share</td></tr>
+          <tr><td>6</td><td>Dec 7 · Photo — Throwback ugly sweater</td><td class="num" data-l="Views">163</td><td class="num" data-l="Unique">—</td><td data-l="Top">—</td></tr>
+          <tr><td>7</td><td>Dec 8 · Photo — Crew photo</td><td class="num" data-l="Views">148</td><td class="num" data-l="Unique">—</td><td data-l="Top">—</td></tr>
+          <tr><td>8</td><td>Dec 9 · Photo — “3 days”</td><td class="num" data-l="Views">141</td><td class="num" data-l="Unique">—</td><td data-l="Top">Countdown format</td></tr>
+          <tr><td>9</td><td>Dec 9 · Photo — “This is the energy”</td><td class="num" data-l="Views">135</td><td class="num" data-l="Unique">—</td><td data-l="Top">—</td></tr>
+          <tr><td>10</td><td>Dec 8 · Photo — Borracho throwback</td><td class="num" data-l="Views">128</td><td class="num" data-l="Unique">—</td><td data-l="Top">Venue-led throwback</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Content Learnings</h3>
+      <ul class="clean" style="margin-top:0">
+        <li><strong>Countdown + value posts win:</strong> the “2 days” countdown photo was the #1 organic post (435 views), and the “Do the math — $15, six drinks” value post drove the most engagement and the only organic link clicks. Clear value math converts.</li>
+        <li><strong>Group framing resonates:</strong> the matching-outfits post ranked #2 — consistent with Group Packs delivering 74% of ticket sales.</li>
+        <li><strong>Reels and Stories drove Page views at scale:</strong> 15 Reels + 8 Stories accounted for the majority of Page viewing during the flight. <span class="small">Per-Reel breakdown was not returned by the Meta tool for this period and is marked not available rather than estimated.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TRACKING & PIXEL -->
+  <section id="tracking">
+    <div class="sec-head"><h2>Tracking &amp; Pixel Foundation</h2><p>Complete, auditable measurement — every sale recorded</p><span class="range">Pixels live since Dec 1, 2026</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Sales Log Coverage — 100% of Sales Recorded</h3>
+        <p>The Crawl Spokane pixel was firing on the ticket page throughout the campaign, alongside the BarCrawling.app platform pixel firing sitewide. The complete record of sales is the BarCrawling.app app sales log, reconciled to Stripe in Ticket Sales above; the Meta pixel dataset is a separate event stream used for delivery optimization, not the sales record itself.</p>
+        <div class="table-wrap" style="box-shadow:none">
+          <table aria-label="Pixel event log">
+            <thead><tr><th>Sales Log</th><th class="num">Orders</th><th class="num">Tickets</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Logged automatically at checkout</td><td class="num" data-l="Orders">11</td><td class="num" data-l="Tickets">—</td><td class="num" data-l="Value">—</td></tr>
+              <tr><td>Reconciled into the log Dec 12</td><td class="num" data-l="Orders">5</td><td class="num" data-l="Tickets">—</td><td class="num" data-l="Value">—</td></tr>
+              <tr class="total"><td>Total — complete audit log</td><td class="num" data-l="Orders">16 of 16</td><td class="num" data-l="Tickets">43</td><td class="num" data-l="Value">$565 of $565</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">How the log was completed: the pixel was firing on the ticket page throughout the campaign, but the app's internal Purchase sales log began on Dec 7. Four sales from Dec 5–7 therefore had no log entry, and one guest door-hold order bypassed the log entry at checkout. Those 5 orders were reconciled into the sales log on Dec 12, completing the record — 16 of 16 orders tracked. No events were sent to Meta after the fact. The result is a clean, complete, auditable purchase history in the app sales log — seed purchase data that, as volume grows past platform minimums, supports lookalike audiences and purchase optimization in future campaigns.</p>
+        <p><strong style="color:var(--ink)">Meta dataset events received</strong> (Dec 12, 5:30 PM pull · 28-day lookback): PageView 1,050 · InitiateCheckout 75 · Purchase 24 raw events received (a raw event count, including duplicates; not an order count — completed orders were 16, recorded in the app sales log). Total tickets sold across all sources during the flight were 43 ($565.00 gross), as reported in Ticket Sales.</p>
+      </div>
+      <div class="card">
+        <h3>Campaign Funnel — Impression to Ticket</h3>
+        <div class="funnel">
+          <div class="funnel-step"><div class="funnel-bar" style="width:100%">19,797</div><div class="funnel-label"><strong>Impressions</strong> — total ad delivery</div></div>
+          <div class="funnel-step"><div class="funnel-bar" style="width:82%">8,221</div><div class="funnel-label"><strong>Reach</strong> — unique people</div></div>
+          <div class="funnel-step"><div class="funnel-bar" style="width:64%">983</div><div class="funnel-label"><strong>Clicks (all)</strong> · 256 link clicks</div></div>
+          <div class="funnel-step"><div class="funnel-bar" style="width:52%">509</div><div class="funnel-label"><strong>Ticket page views</strong> · 472 viewers</div></div>
+          <div class="funnel-step"><div class="funnel-bar" style="width:42%">75</div><div class="funnel-label"><strong>Checkout starts</strong> (Meta dataset) · 14 initiated checkouts attributed to ads (Ads Manager)</div></div>
+          <div class="funnel-step"><div class="funnel-bar" style="width:34%">16 orders</div><div class="funnel-label"><strong>Completed orders</strong></div></div>
+          <div class="funnel-step"><div class="funnel-bar" style="width:30%">43 tickets</div><div class="funnel-label"><strong>Tickets sold</strong> · $565.00</div></div>
+        </div>
+        <p class="small" style="margin-top:10px">Funnel steps come from different sources and windows and are shown for scale, not as a single tracked cohort: ad delivery Dec 1–12 (Ads Manager) · ticket page views are the Dec 13 analytics read · checkout starts are Meta dataset events (Dec 12 pull, 28-day lookback) · orders and tickets are app sales records.</p>
+        <div class="callout callout-green" style="margin-top:14px"><p style="margin:0"><strong>Foundation status: complete.</strong> Pixel event history, a complete purchase history in the app sales log, engaged audiences, and a growing Page following are all in place. Every future campaign starts from this data — not from zero.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CPA & OUTLOOK -->
+  <section id="outlook">
+    <div class="sec-head"><h2>Blended Cost Per Ticket &amp; The Next Campaign</h2><p>Baseline established — now we optimize</p></div>
+    <div class="card">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <div style="text-align:center;padding:8px 18px;border-right:1px solid var(--line2)">
+          <div style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em">Baseline — Blended Cost Per Ticket Sold</div>
+          <div style="font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1">$17.40</div>
+          <div class="small">per ticket sold · $748.08 ad spend ÷ 43 tickets (all sources)</div>
+        </div>
+        <div style="flex:1;min-width:280px">
+          <h3 style="margin-bottom:6px">Why this baseline is the starting point for optimization</h3>
+          <p>This campaign ran with no prior purchase history to build on: there were no past sales from which to create lookalike audiences, and no pixel history for Meta's system to learn who buys crawl tickets in Spokane. The campaign therefore did two jobs at once — it sold tickets, and it built the foundation: testing creative and audiences, generating the first complete purchase dataset, and growing an engaged Page following.</p>
+          <p>That foundation now exists. The app sales log carries a full, verified purchase history (16 of 16 orders, including the 5 orders reconciled into the log on Dec 12). The strongest ad response came from women 35–54 in Spokane and Spokane Valley, and buyers purchased as groups. Proven creative is identified. From the next campaign forward, targeting starts dialed in rather than exploratory, and delivery can optimize against real Purchase events. As the purchaser pool grows past Meta's minimum source size (100 people from one country), lookalike audiences can be built from actual purchasers. The goal for each successive campaign is to sharpen that matching further.</p>
+          <p>Stated plainly: gross ticket revenue for this flight was $565.00 against $748.08 in ad spend. The return case for the flight is the baseline, audience, Page growth, and measurement foundation it established — the assets the next campaign spends against.</p>
+          <p style="color:var(--ink)"><strong>The objective for every campaign from here: lower blended cost per ticket, increase ticket sales, maximize performance</strong> — measured against the $17.40 baseline this campaign established.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Key Learnings</h3>
+        <ul class="clean" style="margin-top:0">
+          <li><strong>Groups are the buyer:</strong> 74% of tickets sold as Group Packs. Group-first offers and creative outperform.</li>
+          <li><strong>Strongest-responding audience:</strong> women 35–54, Spokane + Spokane Valley — highest link clicks and landing page views (ad response; buyer demographics were not collected).</li>
+          <li><strong>Short video is the efficiency leader:</strong> POV Video 7.60% CTR at $0.34 per interaction; Reels Collage 7.00% CTR.</li>
+          <li><strong>Value math converts organically:</strong> “$15 — six drinks” was the top engagement and only link-click organic post.</li>
+          <li><strong>The Page is now an asset:</strong> 246 followers, 91.27% of classified views from non-followers — reach compounds into the next event.</li>
+          <li><strong>Measurement is complete:</strong> 100% of sales recorded in the app sales log, ready for optimization.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Recommendations — Next Campaign Plan</h3>
+        <div class="rec"><div class="rec-num">1</div><div><h4>Retarget warm audiences</h4><p>Build dedicated retargeting campaigns for ticket-page viewers (509 views / 472 viewers), Page engagers, and checkout starters who did not complete a purchase — the highest-intent audiences this campaign created. Allow dedicated time in the flight plan for the retargeting phase.</p></div></div>
+        <div class="rec"><div class="rec-num">2</div><div><h4>Optimize on the pixel</h4><p>Run purchase-optimized campaigns against the pixel foundation now in place. Grow the purchaser pool past Meta's 100-person lookalike minimum so lookalike audiences can be built from verified purchasers in future flights; the 16-order history is the seed, not yet a standalone lookalike source.</p></div></div>
+        <div class="rec"><div class="rec-num">3</div><div><h4>Scale what won</h4><p>Lead with Event Promotion, Grinch Cut, Reels Collage, and POV-style video; keep the Group Pack front and center in every ad and post.</p></div></div>
+        <div class="rec"><div class="rec-num">4</div><div><h4>Close the data loop at checkout &amp; the door</h4><p>Require email at guest checkout so every buyer is reachable and attributable, and use QR scan check-in at the door to measure attendance alongside sales.</p></div></div>
+        <div class="rec"><div class="rec-num">5</div><div><h4>Target the cost-per-ticket goal explicitly</h4><p>Manage the next flight against the $17.40 baseline: lower cost per ticket acquired, higher ticket volume, maximum performance — reported the same way, every campaign.</p></div></div>
+      </div>
+    </div>
+
+    <div class="callout callout-blue" style="margin-top:14px">
+      <p style="margin:0"><strong>Assets built by this campaign, retained for every future crawl:</strong> a live pixel and a complete purchase history in the app sales log · a 246-follower engaged Crawl Spokane Page · proven creative (Event Promotion, Grinch, Collage, POV) · a strongest-responding audience segment (women 35–54, Spokane + Spokane Valley) · a proven group-pack offer · warm retargeting pools of ticket-page viewers, Page engagers, and checkout starters.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <strong>Data sources &amp; reporting notes.</strong> Paid media: Meta Ads Manager, Tangen Hospitality ad account, Dec 1–12, 2026. Page performance: Meta Page insights — campaign window Nov 29–Dec 12, 2026 (closest preset; exact Dec 1–12 Page totals not available from the Meta tool), prior-period comparison is the preceding 14 days; 28-day figures Nov 15–Dec 12, 2026; final-week comparison Dec 6–12 vs. Nov 29–Dec 5. Organic post metrics: lifetime as of Dec 13, 2026, 08:07 CST, for posts published Dec 5–11. Ticket sales: BarCrawling.app sales records reconciled to Stripe payments ($565.00). Ticket page analytics: final read Dec 13, 2026 (509 views / 472 viewers; 9.1% tickets per viewer; 3.4% order conversion); Dec 12 snapshot 497 / 461 / 9.3%. Pixel dataset events: Meta dataset pull Dec 12, 2026, 5:30 PM, 28-day lookback. Per-Reel organic breakdown: not available from the Meta tool for this period. Event-ad campaign row combines two event ads as labeled. Ad spend and delivery figures are totals for the Dec 1–12, 2026 delivery window, not lifetime account totals. Tickets sold (43) and gross revenue ($565.00) are totals across all sales sources during the flight. CTR and CPC are all-clicks metrics unless labeled as link clicks. Prepared by BarCrawling.app for Tangen Hospitality · Crawl Spokane — Naughty or Nice 2, Dec 12, 2026.
+  </footer>
+
+</div>
+
+<script>
+  // Highlight the current section in the sub-navigation while scrolling.
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.subnav a'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)) || document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    if(!('IntersectionObserver' in window) || !targets.length) return;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var link = map[e.target.id]; if(link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    targets.forEach(function(t){ obs.observe(t); });
+  })();
+</script>
+<script>
+  // Ambient background: decorative reaction glyphs drifting up behind the
+  // content cards. Purely decorative — it represents no attendee, buyer, or
+  // activity data. Disabled entirely under prefers-reduced-motion.
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.getElementById('ambient');
+    if(!box) return;
+    var glyphs = ['\u2764\uFE0F','\uD83D\uDC4D','\uD83D\uDE0D','\uD83D\uDE02','\uD83D\uDE2E','\uD83C\uDF84','\u2728'];
+    for(var i = 0; i < 16; i++){
+      var sp = document.createElement('span');
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.left = ((i * 61 + 4) % 96) + '%';
+      sp.style.fontSize = (17 + (i * 7) % 16) + 'px';
+      sp.style.animationDuration = (30 + (i * 37) % 22) + 's';
+      sp.style.animationDelay = (-(i * 43) % 40) + 's';
+      sp.style.setProperty('--o', (0.06 + (i % 4) * 0.02).toFixed(2));
+      box.appendChild(sp);
+    }
+  })();
+</script>
+</body>
+</html>
